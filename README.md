@@ -2,6 +2,8 @@
 
 A Flutter (Dart) app that helps Pakistani students plan university admissions in Islamabad: explore universities and programmes, understand entry tests, calculate merit with configurable formulas, and compare their marks against previous closing merit.
 
+**[Download the Android APK](https://github.com/muhammadhassan0153-cmd/UniGuide/releases/latest)** · Android 7.0+ · also builds for web (`flutter build web`)
+
 > **Important:** All admission figures, formulas, closing merit values, fees and deadlines in this app are **illustrative demo records**, clearly labelled as such in the UI. Nothing here is official admission data, and nothing guarantees admission. Every university, programme and test page links to the relevant official portal.
 
 ## Features
