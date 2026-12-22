@@ -1,5 +1,6 @@
 import 'models.dart';
 import 'seed_formulas.dart';
+import 'seed_mcqs.dart';
 import 'seed_programs.dart';
 import 'seed_tests.dart';
 import 'seed_universities.dart';
@@ -19,6 +20,7 @@ class Catalog {
   static final List<University> universities = seedUniversities;
   static final List<Program> programs = seedPrograms;
   static final List<EntryTest> tests = seedTests;
+  static final List<McqTest> mcqTests = seedMcqTests;
   static final Map<String, MeritFormula> formulas = seedFormulas;
   static final List<AdmissionUpdate> updates = seedUpdates;
 
@@ -47,6 +49,15 @@ class Catalog {
     }
     return null;
   }
+
+  static McqTest? maybeMcqTest(String universityId) {
+    for (final test in mcqTests) {
+      if (test.universityId == universityId) return test;
+    }
+    return null;
+  }
+
+  static McqTest? mcqFor(String universityId) => maybeMcqTest(universityId);
 
   static List<Program> programsFor(String universityId) =>
       programs.where((p) => p.universityId == universityId).toList();

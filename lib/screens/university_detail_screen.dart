@@ -19,7 +19,7 @@ class UniversityDetailScreen extends StatefulWidget {
 class _UniversityDetailScreenState extends State<UniversityDetailScreen> {
   int _tab = 0;
 
-  static const _tabs = ['Overview', 'Programs', 'Eligibility', 'Entry Tests', 'Merit Criteria', 'Previous Merit', 'Fees', 'Updates'];
+  static const _tabs = ['Overview', 'Programs', 'Eligibility', 'Entry Tests', 'Merit Criteria', 'Previous Merit', 'Fees', 'MCQ Test', 'Updates'];
 
   @override
   Widget build(BuildContext context) {
@@ -54,7 +54,8 @@ class _UniversityDetailScreenState extends State<UniversityDetailScreen> {
                 final count = switch (index) {
                   1 => programs.length,
                   3 => programs.expand((p) => p.tests).toSet().length,
-                  7 => Catalog.updatesFor(university.id).length,
+                  7 => Catalog.mcqFor(university.id)?.questions.length,
+                  8 => Catalog.updatesFor(university.id).length,
                   _ => null,
                 };
                 return InkWell(
@@ -91,6 +92,7 @@ class _UniversityDetailScreenState extends State<UniversityDetailScreen> {
                 4 => _MeritCriteriaTab(programs: programs),
                 5 => _PreviousMeritTab(university: university, programs: programs),
                 6 => _FeesTab(programs: programs),
+                7 => _McqTab(university: university),
                 _ => _UpdatesTab(university: university),
               },
             ),
@@ -754,6 +756,102 @@ class _UpdatesTab extends StatelessWidget {
         const DemoNote('Each announcement must include a publication date, session, official source URL and last verification date. Never publish fabricated announcements.'),
         const SizedBox(height: 12),
         ...updates.map((u) => Padding(padding: const EdgeInsets.only(bottom: 9), child: UpdateTile(update: u))),
+      ],
+    );
+  }
+}
+
+class _McqTab extends StatelessWidget {
+  const _McqTab({required this.university});
+  final University university;
+
+  @override
+  Widget build(BuildContext context) {
+    final test = Catalog.mcqFor(university.id);
+    if (test == null) {
+      return EmptyState(
+        title: 'No MCQ practice test yet',
+        text: 'There is no practice MCQ set stored for ${university.shortName} in the demo catalogue.',
+        icon: Icons.quiz_outlined,
+        action: FilledButton(onPressed: () => context.go('/mcq'), child: const Text('Browse MCQ tests')),
+      );
+    }
+    final app = AppScope.of(context);
+    final best = app.bestMcqScore(university.id);
+    final topics = test.questions.map((q) => q.topic).toSet().toList();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const DemoNote(
+          'These are original illustrative practice questions for the demo, not official past papers. Best scores are stored only on this device.',
+        ),
+        const SizedBox(height: 12),
+        AppCard(
+          padding: EdgeInsets.all(context.compact ? 17 : 21),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Monogram(university, size: 48),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(test.title, style: context.texts.titleLarge?.copyWith(fontSize: 16.5)),
+                        const SizedBox(height: 3),
+                        Text(university.name, style: context.texts.bodySmall?.copyWith(fontSize: 11.4)),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  if (best != null) Pill('Best $best%', color: Brand.green) else Pill('Not attempted', color: context.muted),
+                ],
+              ),
+              const SizedBox(height: 13),
+              Text(test.description, style: context.texts.bodyMedium?.copyWith(fontSize: 12.4, height: 1.55)),
+              const SizedBox(height: 13),
+              Wrap(
+                spacing: 13,
+                runSpacing: 7,
+                children: [
+                  MiniMeta(Icons.quiz_outlined, '${test.questions.length} multiple-choice questions', size: 11),
+                  MiniMeta(Icons.timer_outlined, '${test.minutes} min suggested', size: 11),
+                  MiniMeta(Icons.assignment_outlined, '${Catalog.test(test.entryTestId).short} style', size: 11),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Text('Topics covered', style: context.texts.titleSmall?.copyWith(fontSize: 12)),
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: topics.map((topic) => Pill(topic, color: Brand.royal)).toList(),
+              ),
+              const SizedBox(height: 15),
+              Wrap(
+                spacing: 10,
+                runSpacing: 9,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  FilledButton.icon(
+                    key: ValueKey('start-mcq-${university.id}'),
+                    onPressed: () => context.go('/mcq/${university.id}'),
+                    icon: const Icon(Icons.play_arrow_rounded, size: 18),
+                    label: Text(best == null ? 'Start MCQ test' : 'Retake MCQ test'),
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: () => context.go('/mcq'),
+                    icon: const Icon(Icons.grid_view_rounded, size: 16),
+                    label: const Text('All university MCQs'),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
       ],
     );
   }

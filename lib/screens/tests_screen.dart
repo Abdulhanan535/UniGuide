@@ -35,6 +35,40 @@ class _TestsScreenState extends State<TestsScreen> {
             subtitle: 'Understand what each test is for, who conducts it and which demo programmes accept it. Registration always happens on the official portal.',
           ),
           AppCard(
+            padding: const EdgeInsets.all(16),
+            child: Wrap(
+              spacing: 14,
+              runSpacing: 11,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Container(
+                  width: 42,
+                  height: 42,
+                  decoration: BoxDecoration(color: Brand.violet.withValues(alpha: context.isDark ? 0.18 : 0.09), borderRadius: BorderRadius.circular(12)),
+                  child: const Icon(Icons.quiz_outlined, size: 21, color: Brand.violet),
+                ),
+                SizedBox(
+                  width: 420,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('Practice MCQs for every university', style: context.texts.titleMedium?.copyWith(fontSize: 12.8, fontWeight: FontWeight.w700)),
+                      const SizedBox(height: 2),
+                      Text('Short original quizzes with instant explanations and saved best scores.', style: context.texts.bodySmall?.copyWith(fontSize: 11.2)),
+                    ],
+                  ),
+                ),
+                FilledButton.icon(
+                  key: const ValueKey('open-mcq-tests'),
+                  onPressed: () => context.go('/mcq'),
+                  icon: const Icon(Icons.quiz_outlined, size: 16),
+                  label: const Text('Open MCQ tests'),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+          AppCard(
             padding: const EdgeInsets.all(10),
             child: Row(
               children: [

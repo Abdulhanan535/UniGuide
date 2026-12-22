@@ -7,6 +7,8 @@ import 'package:uniguide/screens/compare_screen.dart';
 import 'package:uniguide/screens/find_screen.dart';
 import 'package:uniguide/screens/home_screen.dart';
 import 'package:uniguide/screens/merit_lists_screen.dart';
+import 'package:uniguide/screens/mcq_quiz_screen.dart';
+import 'package:uniguide/screens/mcq_tests_screen.dart';
 import 'package:uniguide/screens/profile_screen.dart';
 import 'package:uniguide/screens/program_detail_screen.dart';
 import 'package:uniguide/screens/programs_screen.dart';
@@ -61,6 +63,8 @@ void main() {
       'merit lists': const MeritListsScreen(),
       'tests': const TestsScreen(),
       'test detail': const TestDetailScreen(testId: 'net'),
+      'mcq tests': const McqTestsScreen(),
+      'mcq quiz': const McqQuizScreen(universityId: 'nust'),
       'updates': const UpdatesScreen(),
       'profile': const ProfileScreen(),
     };
@@ -86,6 +90,8 @@ void main() {
       'merit lists': const MeritListsScreen(),
       'tests': const TestsScreen(),
       'test detail': const TestDetailScreen(testId: 'net'),
+      'mcq tests': const McqTestsScreen(),
+      'mcq quiz': const McqQuizScreen(universityId: 'nust'),
       'updates': const UpdatesScreen(),
       'profile': const ProfileScreen(),
     };

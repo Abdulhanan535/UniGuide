@@ -178,6 +178,7 @@ class _AppDrawer extends StatelessWidget {
       ('find', 'Find by my marks', Icons.travel_explore_rounded, '/find'),
       ('compare', 'Compare universities', Icons.balance_rounded, '/compare'),
       ('tests', 'Entry test guide', Icons.assignment_outlined, '/tests'),
+      ('mcq', 'MCQ practice tests', Icons.quiz_outlined, '/mcq'),
       ('updates', 'Admission updates', Icons.notifications_none_rounded, '/updates'),
       ('profile', 'Profile', Icons.person_outline_rounded, '/profile'),
     ];

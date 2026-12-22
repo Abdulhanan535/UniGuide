@@ -16,6 +16,7 @@ A Flutter (Dart) app that helps Pakistani students plan university admissions in
 - **Compare universities** — side-by-side comparison across three institutions.
 - **Previous merit lists** — filter by university and session, round-by-round values.
 - **Entry test guide** — per-test structure, scoring, accepted programmes and official links.
+- **MCQ practice tests** — a short original practice quiz for every university with instant answer feedback, explanations, a full review screen and locally saved best scores.
 - **Admission updates** — deadline countdowns and source links.
 - **Student profile** — editable academic record, favourites, saved calculations, JSON export and local data reset.
 - **Light & dark Material 3 themes**, responsive layouts for desktop and mobile, navy / royal-blue / teal branding, bundled Inter and Plus Jakarta Sans fonts.
@@ -67,7 +68,7 @@ flutter analyze
 flutter test
 ```
 
-The test suite covers the merit engine and data catalogue, plus render smoke tests for every screen at desktop (1400×1000) and mobile (390×844) sizes.
+The test suite covers the merit engine, data catalogue and MCQ datasets (every university has a validated question set), plus render smoke tests for every screen at desktop (1400×1000) and mobile (390×844) sizes.
 
 ### Builds
 

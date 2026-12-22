@@ -12,11 +12,13 @@ class AppState extends ChangeNotifier {
     required StudentProfile profile,
     required List<SavedCalculation> saved,
     required List<String> compare,
+    required Map<String, int> mcqBest,
   })  : _dark = dark,
         _favorites = favorites,
         _profile = profile,
         _saved = saved,
-        _compare = compare;
+        _compare = compare,
+        _mcqBest = mcqBest;
 
   final SharedPreferences _prefs;
   bool _dark;
@@ -24,18 +26,21 @@ class AppState extends ChangeNotifier {
   StudentProfile _profile;
   List<SavedCalculation> _saved;
   List<String> _compare;
+  Map<String, int> _mcqBest;
 
   static const _kDark = 'ug.dark';
   static const _kFavs = 'ug.favorites';
   static const _kProfile = 'ug.profile';
   static const _kSaved = 'ug.saved';
   static const _kCompare = 'ug.compare';
+  static const _kMcqBest = 'ug.mcqBest';
 
   static Future<AppState> load() async {
     final prefs = await SharedPreferences.getInstance();
     final profile = prefs.getString(_kProfile);
     final saved = prefs.getString(_kSaved);
     final compare = prefs.getStringList(_kCompare);
+    final mcqRaw = prefs.getString(_kMcqBest);
     return AppState._(
       prefs,
       dark: prefs.getBool(_kDark) ?? false,
@@ -49,6 +54,9 @@ class AppState extends ChangeNotifier {
               .map((e) => SavedCalculation.fromJson((e as Map).cast<String, dynamic>()))
               .toList(),
       compare: compare ?? ['nust', 'fast', 'comsats'],
+      mcqBest: mcqRaw == null
+          ? {}
+          : (jsonDecode(mcqRaw) as Map).map((k, v) => MapEntry(k.toString(), (v as num).toInt())),
     );
   }
 
@@ -57,6 +65,9 @@ class AppState extends ChangeNotifier {
   StudentProfile get profile => _profile;
   List<SavedCalculation> get saved => List.unmodifiable(_saved);
   List<String> get compare => List.unmodifiable(_compare);
+  Map<String, int> get mcqBest => Map.unmodifiable(_mcqBest);
+
+  int? bestMcqScore(String universityId) => _mcqBest[universityId];
 
   Future<void> setDark(bool value) async {
     _dark = value;
@@ -98,11 +109,22 @@ class AppState extends ChangeNotifier {
     await _prefs.setStringList(_kCompare, _compare);
   }
 
+  Future<void> recordMcqResult(String universityId, int correct, int total) async {
+    if (total <= 0) return;
+    final percent = ((correct / total) * 100).round().clamp(0, 100);
+    final previous = _mcqBest[universityId];
+    if (previous != null && previous >= percent) return;
+    _mcqBest[universityId] = percent;
+    notifyListeners();
+    await _prefs.setString(_kMcqBest, jsonEncode(_mcqBest));
+  }
+
   Future<void> clearLocalData() async {
     await _prefs.clear();
     _favorites = {};
     _saved = [];
     _compare = ['nust', 'fast', 'comsats'];
+    _mcqBest = {};
     _profile = StudentProfile();
     _dark = false;
     notifyListeners();
@@ -113,6 +135,7 @@ class AppState extends ChangeNotifier {
         'favorites': _favorites.toList(),
         'savedCalculations': _saved.map((e) => e.toJson()).toList(),
         'compare': _compare,
+        'mcqBestScores': _mcqBest,
       });
 }
 

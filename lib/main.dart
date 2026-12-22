@@ -7,6 +7,8 @@ import 'screens/compare_screen.dart';
 import 'screens/find_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/merit_lists_screen.dart';
+import 'screens/mcq_quiz_screen.dart';
+import 'screens/mcq_tests_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/program_detail_screen.dart';
 import 'screens/programs_screen.dart';
@@ -168,6 +170,11 @@ class _UniGuideAppState extends State<UniGuideApp> {
         GoRoute(
           path: '/test/:id',
           builder: (context, state) => TestDetailScreen(testId: state.pathParameters['id'] ?? 'net'),
+        ),
+        GoRoute(path: '/mcq', builder: (context, state) => const McqTestsScreen()),
+        GoRoute(
+          path: '/mcq/:id',
+          builder: (context, state) => McqQuizScreen(universityId: state.pathParameters['id'] ?? 'nust'),
         ),
         GoRoute(path: '/updates', builder: (context, state) => const UpdatesScreen()),
         GoRoute(path: '/profile', builder: (context, state) => const ProfileScreen()),

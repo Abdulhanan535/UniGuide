@@ -184,6 +184,14 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               )),
           InkWell(
+            onTap: () => context.go('/mcq'),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              Text('MCQ practice', style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, color: Brand.tealDark.withValues(alpha: 0.95))),
+              const SizedBox(width: 3),
+              const Icon(Icons.quiz_outlined, size: 14, color: Brand.tealDark),
+            ]),
+          ),
+          InkWell(
             onTap: () => context.go('/tests'),
             child: Row(mainAxisSize: MainAxisSize.min, children: [
               Text('View guide', style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, color: Brand.tealDark.withValues(alpha: 0.95))),

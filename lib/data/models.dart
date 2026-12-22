@@ -395,3 +395,39 @@ class EligibilityCheck {
 }
 
 enum EligibilityKind { ok, fail, info }
+
+class McqQuestion {
+  final String id;
+  final String prompt;
+  final List<String> options;
+  final int answerIndex;
+  final String explanation;
+  final String topic;
+
+  const McqQuestion({
+    required this.id,
+    required this.prompt,
+    required this.options,
+    required this.answerIndex,
+    required this.explanation,
+    required this.topic,
+  });
+}
+
+class McqTest {
+  final String universityId;
+  final String title;
+  final String description;
+  final String entryTestId;
+  final int minutes;
+  final List<McqQuestion> questions;
+
+  const McqTest({
+    required this.universityId,
+    required this.title,
+    required this.description,
+    required this.entryTestId,
+    required this.minutes,
+    required this.questions,
+  });
+}
